@@ -34,27 +34,27 @@ function AuthPage(){
  const [email,setEmail]=React.useState('')
  const [password,setPassword]=React.useState('')
  const [busy,setBusy]=React.useState(false)
- const [message,setMessage]=React.useState('')
+ const [message,setMessage]=React.useState(()=>{const fragment=new URLSearchParams(location.hash.slice(1));return fragment.has('error')?'The email link could not be completed. Request a new link and try again.':fragment.get('type')==='signup'?'Confirmation link opened. Sign in to continue.':''})
  React.useEffect(()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)},[])
  function switchMode(next:string){setMode(next);setMessage('');setPassword('')}
  async function submit(e:React.FormEvent){
   e.preventDefault();setBusy(true);setMessage('')
   try{
-   const {response,body}=await auth(mode,mode==='reset'?{password,token:recoveryToken}:mode==='recover'?{email}:{email,password})
+   const {response,body}=await auth(mode,mode==='reset'?{password,token:recoveryToken}:(mode==='recover'||mode==='resend')?{email}:{email,password})
    if(!response.ok){setMessage(body.error||'Unable to continue.');return}
-   if(mode==='recover'){setMessage('If the address is registered, check your inbox for a recovery link.');return}
+   if(mode==='recover'||mode==='resend'){setMessage(mode==='recover'?'If the address is registered, check your inbox for a recovery link.':'If a registration is awaiting confirmation, check your inbox and spam folder for a new link.');return}
    if(mode==='reset'){switchMode('login');setMessage('Password updated. Sign in with the new password.');return}
    if(body.confirmation){switchMode('login');setMessage('Check your email for the confirmation link, then return here to sign in.');return}
    location.assign('/')
   }catch{setMessage('Connection failed. Try again.')}finally{setBusy(false)}
  }
- const heading=mode==='signup'?'Create your account':mode==='recover'?'Recover your account':mode==='reset'?'Choose a new password':'Sign in to Relay'
+ const heading=mode==='signup'?'Create your account':mode==='recover'?'Recover your account':mode==='reset'?'Choose a new password':mode==='resend'?'Resend confirmation':'Sign in to Relay'
  return <div className="screen signIn"><section className="panel authBox"><Logo/><h1>{heading}</h1><form onSubmit={submit}>
   {mode!=='reset'&&<label>Email address<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label>}
-  {mode!=='recover'&&<label>{mode==='reset'?'New password':'Password'}<input required type="password" autoComplete={mode==='signup'||mode==='reset'?'new-password':'current-password'} minLength={8} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></label>}
-  <button className="primary" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create account':mode==='recover'?'Send recovery link':mode==='reset'?'Update password':'Sign in'}</button>
+  {mode!=='recover'&&mode!=='resend'&&<label>{mode==='reset'?'New password':'Password'}<input required type="password" autoComplete={mode==='signup'||mode==='reset'?'new-password':'current-password'} minLength={8} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></label>}
+  <button className="primary" disabled={busy}>{busy?'Please wait…':mode==='signup'?'Create account':mode==='recover'?'Send recovery link':mode==='reset'?'Update password':mode==='resend'?'Send confirmation link':'Sign in'}</button>
  </form>{message&&<p role="status">{message}</p>}
- {mode==='login'?<><button type="button" className="outline" onClick={()=>switchMode('signup')}>New to Relay? Create an account</button><button type="button" className="outline" onClick={()=>switchMode('recover')}>Forgot password?</button></>:<button type="button" className="outline" onClick={()=>switchMode('login')}>Back to sign in</button>}<a href="/">Back to home</a></section></div>
+ {mode==='login'?<><button type="button" className="outline" onClick={()=>switchMode('signup')}>New to Relay? Create an account</button><button type="button" className="outline" onClick={()=>switchMode('recover')}>Forgot password?</button><button type="button" className="outline" onClick={()=>switchMode('resend')}>Resend confirmation email</button></>:<button type="button" className="outline" onClick={()=>switchMode('login')}>Back to sign in</button>}<a href="/">Back to home</a></section></div>
 }
 function App(){
  const [session,set]=React.useState<{user:string,spaces:Workspace[],native?:boolean}|null>(null)

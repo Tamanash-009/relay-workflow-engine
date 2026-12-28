@@ -41,15 +41,20 @@ async function authRoute(req,url,env){
    if(!r.ok){if(r.status===429||r.status>=500)return error('Session service unavailable. Try again.',503);const out=clearSession();return new Response(JSON.stringify({error:'Sign in required'}),{status:401,headers:out.headers})}
    return sessionResponse(await r.json())
   }
-  if(!['signup','login','recover','reset'].includes(action))return error('Not found',404)
+  if(!['signup','login','recover','reset','resend'].includes(action))return error('Not found',404)
   const raw=await req.text()
   if(raw.length>4096)return error('Request too large',413)
   const data=JSON.parse(raw)
-  if(action==='recover'){
+  if(action==='recover'||action==='resend'){
    if(typeof data.email!=='string'||data.email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))return error('Enter a valid email address.',400)
-   const r=await authFetch(env,'/recover?redirect_to='+encodeURIComponent(url.origin+'/auth?mode=reset'),{email:data.email.trim().toLowerCase()})
+   const recover=action==='recover'
+   const r=await authFetch(env,(recover?'/recover':'/resend')+'?redirect_to='+encodeURIComponent(url.origin+(recover?'/auth?mode=reset':'/auth')),{email:data.email.trim().toLowerCase(),...(recover?{}:{type:'signup'})})
    if(r.status===429)return error('Too many requests. Try again later.',429)
-   if(r.status>=500)return error('Email service unavailable. Try again.',503)
+   if(!r.ok){
+    const issue=await r.json().catch(()=>({}))
+    const code=issue.error_code||issue.code
+    if(code==='email_address_not_authorized'||code==='email_provider_disabled'||r.status>=500)return error('Email delivery is unavailable. Contact the administrator or try again later.',503)
+   }
    return respond(JSON.stringify({success:true}))
   }
   if(action==='reset'){

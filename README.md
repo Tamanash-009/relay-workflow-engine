@@ -8,6 +8,12 @@ Relay is a human-in-the-loop campaign workflow engine for freelancers, agencies,
 
 Verified on 28 December 2026: Vercel production deployment `dpl_4ZQ8JhSmBhXMLMsZdvQsCiSWvHeX` from source commit `a948097079e230d03f5debfedac895c459ad1074`, Node.js 22, Singapore function region. The public landing page, signup navigation, sign-in form and invalid-credential rejection worked; the health endpoint reported `ready: true`. Public email delivery, a genuine Gemini workflow, and authenticated dashboard screens remain unverified.
 
+## Install as a PWA
+
+Open the [production app](https://relay-workflow-engine-zeta.vercel.app/) in a supported browser, then use **Install app** or **Add to Home Screen** from the browser menu. The standalone manifest includes 192px, 512px, and maskable icons. The service worker uses a public offline fallback only; it never caches authenticated HTML, API responses, Gemini keys, workspace data, or POST requests. Signing in and running workflows require an internet connection.
+
+The signup interface also provides a resend-confirmation action and clearer email delivery errors. Automated mocked regression tests cover these paths. Actual SMTP delivery and real Gemini execution remain unverified.
+
 ## Preview
 
 These are actual screenshots of the existing live Site, not a claimed Vercel deployment. The Vercel edition uses Supabase Auth only, so it omits the Site-specific ChatGPT sign-in option.

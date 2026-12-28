@@ -14,3 +14,4 @@
 - [x] Public Vercel deployment opened and health verified
 - [x] Public signup navigation and invalid-login rejection verified
 - [ ] Verify Supabase production redirect allowlist and custom SMTP
+\n- [x] Standalone PWA manifest, icons and offline fallback added\n- [x] Resend confirmation and restricted-email mock regression tests passed\n- [ ] Test installation on target browsers/devices\n

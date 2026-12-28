@@ -1,5 +1,5 @@
 import worker from '../worker/index.js'
-const allowed = new Set(['/','/auth','/console.js','/console.css','/icon.svg','/workflow.svg','/licenses','/api/health','/api/relay','/api/auth/signup','/api/auth/login','/api/auth/logout','/api/auth/refresh','/api/auth/recover','/api/auth/reset'])
+const allowed = new Set(['/','/auth','/console.js','/console.css','/icon.svg','/workflow.svg','/licenses','/api/health','/api/relay','/api/auth/signup','/api/auth/login','/api/auth/logout','/api/auth/refresh','/api/auth/recover','/api/auth/reset','/api/auth/resend'])
 export function createHandler(env) {
  return async function handle(request) {
   const url = new URL(request.url)
