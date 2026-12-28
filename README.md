@@ -4,7 +4,9 @@ Relay is a human-in-the-loop campaign workflow engine for freelancers, agencies,
 
 **Existing live deployment (Cloudflare/Sites):** [Open Relay](https://relay-campaigns-tc.forgivingitem256.chatgpt.site)
 
-**This distribution:** Vercel-compatible source. It has been built and tested locally and is published to this public repository. A verified Vercel production deployment is still pending.
+**Vercel production deployment:** [Open Relay](https://relay-workflow-engine-zeta.vercel.app/) · [Health](https://relay-workflow-engine-zeta.vercel.app/api/health)
+
+Verified on 28 December 2026: Vercel production deployment `dpl_4ZQ8JhSmBhXMLMsZdvQsCiSWvHeX` from source commit `a948097079e230d03f5debfedac895c459ad1074`, Node.js 22, Singapore function region. The public landing page, signup navigation, sign-in form and invalid-credential rejection worked; the health endpoint reported `ready: true`. Public email delivery, a genuine Gemini workflow, and authenticated dashboard screens remain unverified.
 
 ## Preview
 
@@ -139,7 +141,11 @@ Expected: a structured plan and draft copy. Relay must present the draft for rev
 | Original live Site | Published version 6 |
 | Original database isolation, worker leases, retry events | Passed rollback-only SQL tests |
 | Public GitHub repository | Source published |
-| Vercel production URL | Not deployed |
+| Vercel production URL | READY — public landing and signup navigation verified |
+| Vercel backend health | `ready: true` |
+| Invalid credentials on Vercel | Correctly rejected |
+| Vercel build dependency audit | 0 vulnerabilities reported at build time |
+| Vercel production error logs | No error/fatal records found in initial 30-minute scan |
 | Real public registration/recovery, provider execution and sending | Not verified |
 
 Run `npm test` for the handler checks and `npm run build:edge` for the backend bundle. `tests/tenant-isolation.sql` is a rollback-only fixture for a dedicated test database; inspect it before executing. CI performs build and mocked checks. A successful build is not an end-to-end provider integration test.
