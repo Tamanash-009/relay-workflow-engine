@@ -1,0 +1,9 @@
+node_modules/
+.env*
+dist/
+edge/release/
+
+.vercel/
+!.env.example
+
+worker/index.js

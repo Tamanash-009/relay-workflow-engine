@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relay · Campaign workflows</title>
+  <meta name="description" content="Create a private workspace, connect your Gemini API key and turn a client brief into campaign copy and a reviewable email.">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/console.css">
+</head>
+<body class="welcome">
+  <div class="entryShell">
+    <div class="entryBar">
+      <a class="logo" href="/" aria-label="Relay home"><svg width="28" height="26" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="3.3" aria-hidden="true"><path d="M1 23 12 5h6L7 23m6 0L24 5h6L19 23m7 0 4-6"/></svg>Relay</a>
+      <a class="entryLogin" href="/auth">Sign in</a>
+    </div>
+    <main class="entryGrid">
+      <div class="entryIntro">
+        <p class="entryLabel">CAMPAIGN WORKFLOWS</p>
+        <h1>From client brief<br>to campaign draft.</h1>
+        <p class="entryCopy">Connect your own Gemini API key to write campaign copy and a client email. Review every draft before anything goes out.</p>
+        <a class="primary entryStart" href="/auth?mode=signup">Create free account</a>
+        <p class="entryHint">Sign up or sign in to create a private workspace.</p>
+      </div>
+      <img class="entryPlan" width="478" height="430" src="/workflow.svg" alt="Workflow from client brief through Gemini analysis, campaign copy and email drafting to a human decision to export or approve and send.">
+    </main>
+    <div class="entryNotes">
+      <details>
+        <summary>How does Relay use my key?</summary>
+        <p>After sign-in, name your workspace and open Connections. Add your <a href="https://aistudio.google.com/apikey" rel="noopener noreferrer" target="_blank">Gemini API key</a> and review the permission before connecting. Relay encrypts the key on the server. Runs use your Google API quota and may incur charges. Disconnect it in Connections to stop future use.</p>
+      </details>
+      <details>
+        <summary>Who can see my work?</summary>
+        <p>Signing in identifies your account. Only workspace members can open its briefs, generated assets and activity. Relay stores them to resume runs and sends your brief and relevant context to Gemini when you start a workflow.</p>
+      </details>
+      <details>
+        <summary>Do I need to connect email?</summary>
+        <p>No. You can copy or download drafts directly. To send an email, connect a Resend account with a verified sender and approve the recipient, subject and message.</p>
+      </details>
+    </div>
+  </div>
+</body>
+</html>
